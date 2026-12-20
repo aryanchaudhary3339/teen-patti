@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teen Patti chips</title>
+<meta name="theme-color" content="#0b3527">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b3527;--felt:#11503a;--card:#0e4231;--line:#1f6b50;--ink:#f3f6f1;--mute:#a9c7b8;--gold:#f2bd3d;--red:#e5484d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0,#176446,var(--bg) 70%);background-attachment:fixed;color:var(--ink);font:16px/1.5 "Baloo 2",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+button,input{font:inherit;font-size:16px}
+button{min-height:46px;border:0;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;background:var(--line);color:var(--ink)}
+button.g{background:var(--gold);color:#2a1c00}button.r{background:var(--red);color:#fff}button.o{background:transparent;border:2px solid var(--line)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{width:100%;min-height:46px;border-radius:10px;border:2px solid var(--line);background:#082a1f;color:var(--ink);padding:8px 12px}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 120px}
+.mute{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding-top:8px}
+.hero h1{font-size:44px;color:var(--gold)}
+.hero p{margin:6px 0 0;color:var(--mute)}
+.fan{width:130px;height:120px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:46px;color:var(--ink);font-size:16px}
+.chk input{width:22px;min-height:22px;accent-color:var(--gold)}
+#msg{margin-top:12px;color:var(--gold)}
+</style>
+<section id="home" class="wrap">
+  <div class="hero">
+    <div><h1>Teen Patti</h1><p>Real cards on the table, virtual money on your phones.</p></div>
+    <svg class="fan" viewBox="0 0 130 120" aria-hidden="true">
+      <g transform="rotate(-18 65 110)"><rect x="40" y="10" width="54" height="80" rx="7" fill="#fff"/><text x="47" y="32" font-size="18" font-weight="800" fill="#111">A</text><text x="58" y="66" font-size="28" fill="#111">♠</text></g>
+      <g transform="rotate(0 65 110)"><rect x="40" y="10" width="54" height="80" rx="7" fill="#fff" stroke="#ddd"/><text x="47" y="32" font-size="18" font-weight="800" fill="#d22">K</text><text x="58" y="66" font-size="28" fill="#d22">♥</text></g>
+      <g transform="rotate(18 65 110)"><rect x="40" y="10" width="54" height="80" rx="7" fill="#fff" stroke="#ddd"/><text x="47" y="32" font-size="18" font-weight="800" fill="#d22">Q</text><text x="58" y="66" font-size="28" fill="#d22">♦</text></g>
+      <circle cx="22" cy="100" r="14" fill="#f2bd3d" stroke="#8a5d00" stroke-width="3" stroke-dasharray="5 4"/>
+    </svg>
+  </div>
+  <div class="box">
+    <label for="nm">Your name</label>
+    <input id="nm" maxlength="14" placeholder="e.g. Rahul" autocomplete="nickname">
+  </div>
+  <div class="box">
+    <h2 style="font-size:24px">Join a table</h2>
+    <div class="row" style="margin-top:10px"><input id="jc" maxlength="4" placeholder="Room code" style="text-transform:uppercase;letter-spacing:4px;font-weight:800"><button id="joinBtn" class="g">Join</button></div>
+  </div>
+  <div class="box">
+    <h2 style="font-size:24px">Create a table</h2>
+    <div class="grid2">
+      <div><label for="sStart">Starting money (each)</label><input id="sStart" type="number" inputmode="numeric" value="1000" min="10"></div>
+      <div><label for="sBoot">Boot amount</label><input id="sBoot" type="number" inputmode="numeric" value="10" min="1"></div>
+      <div><label for="sChaal">Chaal limit (max bet, 0 = none)</label><input id="sChaal" type="number" inputmode="numeric" value="320" min="0"></div>
+      <div><label for="sPot">Pot limit (0 = none)</label><input id="sPot" type="number" inputmode="numeric" value="2560" min="0"></div>
+    </div>
+    <label class="chk"><input id="sSS" type="checkbox" checked> Allow side show</label>
+    <button id="createBtn" class="g" style="width:100%">Create table</button>
+  </div>
+  <div id="msg" role="status"></div>
+</section>
+
+<style>
+.code{font-size:56px;font-weight:800;letter-spacing:10px;color:var(--gold);text-align:center;line-height:1}
+.plist{list-style:none;padding:0;margin:10px 0 0}.plist li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+</style>
+<section id="lobby" class="wrap" hidden>
+  <div class="box" style="text-align:center">
+    <div class="mute">Table code — share it with your friends</div>
+    <div class="code" id="lCode"></div>
+    <button id="copyBtn" class="o" style="margin-top:10px">Copy invite</button>
+  </div>
+  <div class="box">
+    <h2 style="font-size:22px">Players <span id="lCount" class="mute"></span></h2>
+    <ul class="plist" id="lPlayers"></ul>
+    <p class="mute" id="lRules"></p>
+    <button id="startBtn" class="g" style="width:100%">Start game</button>
+    <p class="mute" id="lWait" hidden>Waiting for the host to start…</p>
+  </div>
+  <button class="o leave" style="margin-top:14px;width:100%">Leave table</button>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top b{color:var(--gold);letter-spacing:3px}
+.pot{margin-top:12px;text-align:center;background:var(--felt);border:2px solid #2b7f60;border-radius:120px/60px;padding:22px 12px;box-shadow:inset 0 0 40px #0006}
+.pot .amt{font-size:46px;font-weight:800;color:var(--gold);line-height:1}
+.pot .sub{color:var(--mute);font-size:14px}
+.seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.seat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;position:relative}
+.seat.turn{border-color:var(--gold);box-shadow:0 0 0 3px #f2bd3d33}
+.seat.pk{opacity:.5}
+.seat .n{font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:26px}
+.seat .b{font-size:20px;font-weight:700}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:0 8px;border-radius:20px;background:#082a1f;color:var(--mute)}
+.tag.seen{color:var(--gold)}.tag.pk{color:var(--red)}
+.dl{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#fff;color:#111;font-size:12px;font-weight:800;display:grid;place-items:center}
+.panel{margin-top:14px;background:#082a1f;border:2px solid var(--gold);border-radius:18px;padding:14px}
+.panel h3{margin:0 0 10px;font-size:20px;line-height:1.2}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acts button small{display:block;font-weight:600;font-size:13px;opacity:.85}
+.log{list-style:none;padding:0;margin:0;font-size:14px;color:var(--mute)}.log li{padding:3px 0;border-bottom:1px solid #1f6b5055}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tools button{flex:1 1 100px}
+</style>
+<section id="table" class="wrap" hidden>
+  <div class="top"><div>Table <b id="tCode"></b> · <span id="tHand" class="mute"></span></div><button class="o" id="settleBtn">Settle up</button></div>
+  <div class="pot"><div class="sub">Pot</div><div class="amt" id="tPot">₹0</div><div class="sub" id="tStake"></div></div>
+  <div class="seats" id="tSeats"></div>
+  <div class="panel" id="tPanel"></div>
+  <div class="box"><h2 style="font-size:18px;margin-bottom:6px">This hand</h2><ul class="log" id="tLog"></ul></div>
+  <div class="tools">
+    <button class="o" id="rebuyBtn">Rebuy</button>
+    <button class="o" id="undoBtn">Undo last</button>
+    <button class="o" id="endBtn">End game</button>
+    <button class="o leave">Leave</button>
+  </div>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;background:#000a;display:grid;place-items:end center;z-index:9}
+.sheet>div{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 16px 28px;border-top:3px solid var(--gold)}
+table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+.pos{color:#7ee2a8}.neg{color:#ff8b8e}
+.pay{list-style:none;padding:0;margin:10px 0}.pay li{padding:10px 12px;background:#082a1f;border-radius:10px;margin-top:8px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:10;max-width:90vw;font-size:15px}
+</style>
+<div class="sheet" id="sheet" hidden><div>
+  <div class="top"><h2 style="font-size:26px">Settle up</h2><button class="o" id="closeSheet">Close</button></div>
+  <table><thead><tr><th>Player</th><th>Bought in</th><th>Now</th><th>Net</th></tr></thead><tbody id="sBody"></tbody></table>
+  <h3 style="margin:16px 0 0">Who pays whom</h3>
+  <ul class="pay" id="sPay"></ul>
+  <p class="mute" id="sNote"></p>
+</div></div>
+<div id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
