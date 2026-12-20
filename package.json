@@ -1,0 +1,22 @@
+{
+  "name": "teen-patti-chips",
+  "version": "1.0.0",
+  "description": "Virtual money tracker for Teen Patti with real cards",
+  "scripts": {
+    "build": "node build.mjs",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "deploy": "npm run build && firebase deploy"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "firebase": "^13.5.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "esbuild": "^0.28.2"
+  },
+  "private": true,
+  "type": "module"
+}

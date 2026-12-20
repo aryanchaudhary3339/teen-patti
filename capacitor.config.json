@@ -1,0 +1,6 @@
+{
+  "appId": "com.teenpatti.chips",
+  "appName": "Teen Patti Chips",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0b3527" }
+}

@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One document per table, keyed by its 4-letter code.
+    match /rooms/{code} {
+      allow read: if request.auth != null;
+      // Only the creator can create, and must list themselves as host.
+      allow create: if request.auth != null
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.ids == [request.auth.uid];
+      // Players at the table can update it; a new player can add themselves (max 6).
+      allow update: if request.auth != null
+        && request.resource.data.ids.size() <= 6
+        && request.resource.data.host == resource.data.host
+        && (request.auth.uid in resource.data.ids || request.auth.uid in request.resource.data.ids);
+      allow delete: if request.auth != null && resource.data.host == request.auth.uid;
+    }
+  }
+}
