@@ -33,7 +33,7 @@ function winHand(st,id){const h=st.hand;pl(st,id).bal+=h.pot;log(st,`${nm(st,id)
 function doPack(st,id){st.hand.inn[id].packed=true;log(st,`${nm(st,id)} packed`);const a=activeIds(st);if(a.length===1)winHand(st,a[0]);else st.hand.turn=step(st,idx(st,id),1)}
 function startHand(st){
   const n=st.players.length,boot=st.set.boot,ok=st.players.filter(p=>p.bal>=boot);
-  if(ok.length<2){toast('Need at least 2 players with enough money for the boot. Use Rebuy.');return false}
+  if(ok.length<2){toast('Need at least 2 players with enough money for the boot. Host can give a Rebuy.');return false}
   const dealer=st.hand?(st.hand.dealer+1)%n:0,inn={};let pot=0;
   ok.forEach(p=>{p.bal-=boot;pot+=boot;inn[p.id]={seen:false,packed:false,put:boot}});
   st.hand={no:(st.hand?.no||0)+1,dealer,pot,stake:boot,phase:'bet',inn,log:[],turn:0};
@@ -43,7 +43,7 @@ function startHand(st){
 function bet(st,kind){
   if(!myTurn(st))return false;const h=st.hand,s=h.inn[me],p=pl(st,me);
   let stake=h.stake;if(kind==='raise'){if(!canRaise(st))return false;stake*=2}
-  const a=stake*(s.seen?2:1);if(p.bal<a){toast('Not enough money — Rebuy or Pack');return false}
+  const a=stake*(s.seen?2:1);if(p.bal<a){toast('Not enough money — ask the host for a Rebuy, or Pack');return false}
   pay(st,me,a);h.stake=stake;
   log(st,`${p.name} ${s.seen?'chaal':'blind'} ${kind==='raise'?'raised ':''}${fmt(a)}`);
   if(!potHit(st))h.turn=step(st,h.turn,1);
@@ -91,7 +91,7 @@ const A={
   win:id=>act(st=>{const h=st.hand;if(h?.phase!=='show'||!(h.showIds.includes(me)||isHost(st)))return false;winHand(st,id)}),
   next:()=>act(st=>{if(st.hand?.phase!=='done')return false;return startHand(st)}),
   start:()=>act(st=>{if(!isHost(st)||st.status!=='lobby')return false;if(startHand(st)===false)return false;st.status='playing'}),
-  rebuy:()=>act(st=>{const p=pl(st,me);if(!p)return false;p.bal+=st.set.start;p.buy=(p.buy||1)+1;st.hand&&log(st,`${p.name} rebought ${fmt(st.set.start)}`);toast(`Added ${fmt(st.set.start)}`)}),
+  rebuy:id=>act(st=>{const p=pl(st,id);if(!p||!isHost(st))return false;p.bal+=st.set.start;p.buy=(p.buy||1)+1;st.hand&&log(st,`${p.name} rebought ${fmt(st.set.start)}`);toast(`Gave ${p.name} ${fmt(st.set.start)}`)}),
   undo:()=>act(st=>{if(!isHost(st)||!st.prev)return false;const p=JSON.parse(st.prev);Object.keys(st).forEach(k=>delete st[k]);Object.assign(st,p);toast('Last action undone')}),
   end:()=>act(st=>{if(!isHost(st))return false;st.status='ended';if(st.hand&&st.hand.phase!=='done'){st.players.forEach(p=>{const s=st.hand.inn[p.id];if(s)p.bal+=s.put});st.hand.pot=0;st.hand.phase='done';log(st,'Game ended — this hand was cancelled and bets returned')}}),
   kick:id=>act(st=>{if(!isHost(st)||st.status!=='lobby'||id===me)return false;st.players=st.players.filter(p=>p.id!==id)}),
@@ -120,10 +120,10 @@ function renderTable(st){
   $('tSeats').innerHTML=st.players.map((p,i)=>{
     const s=h?.inn[p.id],turn=h?.phase==='bet'&&h.turn===i;
     const tag=!s?'<span class="tag">Sitting out</span>':s.packed?'<span class="tag pk">Packed</span>':s.seen?'<span class="tag seen">Seen</span>':'<span class="tag">Blind</span>';
-    return`<div class="seat${turn?' turn':''}${s?.packed?' pk':''}">${h&&h.dealer===i?'<span class="dl" title="Dealer">D</span>':''}<div class="n">${esc(p.name)}${p.id===me?' (you)':''}</div><div class="b">${fmt(p.bal)}</div>${tag}${s?` <span class="mute">in ${fmt(s.put)}</span>`:''}</div>`}).join('');
+    return`<div class="seat${turn?' turn':''}${s?.packed?' pk':''}">${h&&h.dealer===i?'<span class="dl" title="Dealer">D</span>':''}<div class="n">${esc(p.name)}${p.id===me?' (you)':''}</div><div class="b">${fmt(p.bal)}</div>${tag}${s?` <span class="mute">in ${fmt(s.put)}</span>`:''}${isHost(st)?`<button class="o" style="min-height:34px;width:100%;margin-top:6px;font-size:14px" data-a="rebuy" data-id="${esc(p.id)}">+ Rebuy ${fmt(st.set.start)}</button>`:''}</div>`}).join('');
   $('tLog').innerHTML=(h?.log||[]).map(l=>`<li>${esc(l)}</li>`).join('');
   $('undoBtn').hidden=!isHost(st)||!st.prev;$('endBtn').hidden=!isHost(st)||st.status==='ended';
-  $('rebuyBtn').textContent=`Rebuy ${fmt(st.set.start)}`;
+  $('rebuyBtn').hidden=true;
   $('tPanel').innerHTML=panel(st);
 }
 function panel(st){
@@ -216,7 +216,7 @@ $('joinBtn').onclick=()=>join($('jc').value);
 $('jc').onkeydown=e=>{if(e.key==='Enter')join($('jc').value)};
 $('createBtn').onclick=create;
 $('startBtn').onclick=()=>A.start();
-$('rebuyBtn').onclick=()=>A.rebuy();
+
 $('undoBtn').onclick=()=>A.undo();
 $('endBtn').onclick=()=>A.end();
 $('settleBtn').onclick=openSettle;
