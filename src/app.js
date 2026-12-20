@@ -168,7 +168,7 @@ const roomRef=c=>doc(fs,'rooms',c);
 function subscribe(c){
   unsub?.();code=c;ls.set('tp_room',c);render.ended=0;
   clearTimeout(tmr);tmr=setTimeout(()=>{if(!S)msg('Still connecting… check your internet.')},10000);
-  unsub=onSnapshot(roomRef(c),{includeMetadataChanges:false},snap=>{
+  unsub=onSnapshot(roomRef(c),{includeMetadataChanges:true},snap=>{
     clearTimeout(tmr);
     if(!snap.exists()){if(!snap.metadata.fromCache){S=null;ls.set('tp_room',null);joining=false;show('home');msg('That table no longer exists.')}return}
     S=snap.data();
