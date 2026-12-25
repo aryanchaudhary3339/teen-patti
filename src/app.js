@@ -187,7 +187,7 @@ async function join(c){
   c=c.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4)return msg('Enter the 4-letter room code.');
   if(!$('nm').value.trim())return msg('Enter your name first.');
   ls.set('tp_name',$('nm').value.trim());msg('Joining…');
-  try{const snap=await getDoc(roomRef(c));if(!snap.exists())return msg('No table with code '+c+'.')}catch(e){return msg('Could not reach the table: '+(e?.message||e))}
+  try{const snap=await getDoc(roomRef(c));if(!snap.exists())return msg('No table with code '+c+'.');if(snap.data().game==='poker')return msg('That code is a Poker table — tap Play Poker below.')}catch(e){return msg('Could not reach the table: '+(e?.message||e))}
   joining=true;S=null;subscribe(c);msg('');
 }
 async function create(){
